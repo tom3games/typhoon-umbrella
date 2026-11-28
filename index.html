@@ -220,6 +220,18 @@ html[lang=en] .logo .l1{font-size:clamp(26px,min(8vw,6vh),48px)}
   .tut{bottom:calc(max(10px,calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px))) + 96px)}
 }
 @media (min-width:900px){ .gauge{width:240px} .compass{width:100px;height:100px} }
+
+/* 2026-11-28 背の低い画面（X のアプリの中）で広告を出す時だけ横丁が html に tm-adlift を付ける。結果のカードとボタンを詰めて広告の場所を作る */
+html.tm-adlift #vResult{padding-bottom:calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px) + 6px)}
+html.tm-adlift .rCard{gap:4px}
+html.tm-adlift .rMain{padding:8px 14px;gap:4px}
+html.tm-adlift .rWet b{font-size:46px}
+html.tm-adlift .stamp{font-size:24px;padding:4px 14px;border-width:4px}
+html.tm-adlift .rStats div{padding:4px 4px}
+html.tm-adlift .rStats b{font-size:16px;line-height:1.1}
+html.tm-adlift #vResult .btn{min-height:38px}
+html.tm-adlift #vResult .btn.yel{min-height:42px;font-size:17px}
+html.tm-adlift .rSide{gap:6px!important}
 </style>
 </head>
 <body>
