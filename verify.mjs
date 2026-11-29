@@ -60,7 +60,7 @@ const xCheck = async (p, ns, want, tag, pub) => {
   await p.evaluate(() => { window.__opened = []; window.open = (...a) => { window.__opened.push(a); return null } })
   const vis = await p.isVisible('#bX'); expect(vis, 'Xボタンが見えない')
   await p.click('#bX')
-  const r = await p.evaluate(ns => ({ o: window.__opened, api: window[ns].xPost(), label: document.querySelector('#bX').textContent.trim(), bg: getComputedStyle(document.querySelector('#bX')).backgroundColor, svg: !!document.querySelector('#bX svg path') }), ns)
+  const r = await p.evaluate(ns => ({ o: window.__opened, api: window[ns].xPost(), label: document.querySelector('#bX').getAttribute('aria-label'), bg: getComputedStyle(document.querySelector('#bX')).backgroundColor, svg: !!document.querySelector('#bX svg path') }), ns)
   expect(r.o.length === 1, 'open回数 ' + r.o.length)
   const [href, target, feat] = r.o[0], u = new URL(href), text = u.searchParams.get('text')
   expect(href.startsWith('https://x.com/intent/post?') && target === '_blank' && /noopener/.test(feat), href + ' ' + target + ' ' + feat)
@@ -72,7 +72,7 @@ const xCheck = async (p, ns, want, tag, pub) => {
 // 保存・Xボタンの文字が1行に収まっている（折り返しなし）
 const oneLine = p => p.evaluate(() => {
   const bad = []
-  for (const id of ['#bSave', '#bX']) { const b = document.querySelector(id); if (!b) { bad.push(id + ':none'); continue }
+  for (const id of ['#bAgain']) { const b = document.querySelector(id); if (!b) { bad.push(id + ':none'); continue }
     const sp = [...b.querySelectorAll('span')].pop() || b, rg = document.createRange(); rg.selectNodeContents(sp)
     const tops = new Set([...rg.getClientRects()].filter(x => x.width > 0).map(x => Math.round(x.top)))
     const br = b.getBoundingClientRect(), sr = sp.getBoundingClientRect()
@@ -221,7 +221,7 @@ await t('結果発表: 判定（ハンコ）は数え上げの後に出る・数
 })
 await t('結果画像 1080x1350 が描けて保存（ダウンロード）できる', async () => {
   const info = await p.evaluate(async () => { const c = await tu.makeCard(); const x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height).data; let s = 0, s2 = 0, n = 0; for (let i = 0; i < d.length; i += 4 * 97) { const v = d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; s += v; s2 += v * v; n++ } const url = c.toDataURL('image/png'); return { w: c.width, h: c.height, variance: Math.round(s2 / n - (s / n) ** 2), url } })
-  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }), p.click('#bSave')])
+  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }), p.evaluate(() => tu.saveImage())])
   const fs = await import('node:fs'); fs.writeFileSync(ROOT + '/shots/v-card.png', Buffer.from(info.url.split(',')[1], 'base64'))
   expect(info.w === 1080 && info.h === 1350 && info.variance > 500 && dl.suggestedFilename() === 'typhoon-umbrella.png', info.variance); return { w: info.w, h: info.h, variance: info.variance, file: dl.suggestedFilename() }
 })

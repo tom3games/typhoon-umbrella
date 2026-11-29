@@ -330,6 +330,7 @@ function show(v) {
 function applyLang() {
   document.documentElement.lang = S.lang
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T(el.dataset.t) })
+  document.querySelectorAll('[data-aria]').forEach(el => el.setAttribute('aria-label', T(el.dataset.aria)))
   $('#bLang').textContent = T('lang')
   $('#ctrlLine').textContent = isTouch ? T('ctrlSp') : T('ctrlPc')
   $('#keys').textContent = T('ctrlPc')
@@ -910,7 +911,6 @@ $('#bHowBack').onclick = () => { Snd.sfx('tap'); S.view = 'title'; show('vTitle'
 $('#bHowGo').onclick = () => { Snd.sfx('tap'); startGame() }
 $('#bAgain').onclick = () => { Snd.sfx('tap'); revealTimers.forEach(clearTimeout); startGame() }
 $('#bTitle').onclick = () => { Snd.sfx('tap'); revealTimers.forEach(clearTimeout); goTitle() }
-$('#bSave').onclick = () => { Snd.sfx('tap'); saveImage() }
 $('#bX').onclick = () => { Snd.sfx('tap'); openX() }
 $('#bPause').onclick = () => pauseGame(true)
 $('#bResume').onclick = () => pauseGame(false)
