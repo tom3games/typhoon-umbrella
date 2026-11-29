@@ -33,7 +33,7 @@ button,canvas{touch-action:manipulation}
 button{font-family:inherit;color:inherit;font-size:inherit}
 :focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 #gl{position:fixed;inset:0;width:100vw;height:100svh;display:block;z-index:0;touch-action:none}
-main.view{position:fixed;inset:0;z-index:2;height:100svh;overflow:hidden}
+main.view{position:fixed;inset:0;z-index:2;overflow:hidden}
 
 /* ---------- 共通部品 */
 .btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:.04em;border:0;border-radius:16px;min-height:54px;padding:0 20px;cursor:pointer;width:100%;
@@ -229,6 +229,11 @@ html.tm-adlift .rStats b{font-size:16px;line-height:1.1}
 html.tm-adlift #vResult .btn{min-height:38px}
 html.tm-adlift #vResult .btn.yel{min-height:42px;font-size:17px}
 html.tm-adlift .rSide{gap:6px!important}
+.startRow{display:flex;gap:10px;align-items:center;width:100%}
+.startRow>:first-child{flex:1;min-width:0}
+#bHow{flex:0 0 58px;width:58px;height:58px;min-height:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#bHow svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-height:720px){#bHow{flex-basis:50px;width:50px;height:50px}}
 </style>
 </head>
 <body>
@@ -249,8 +254,7 @@ html.tm-adlift .rSide{gap:6px!important}
     <span class="sub" data-t="sub"></span>
   </div>
   <div class="tBtns">
-    <button class="btn yel" id="bStart"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0zM12 12v7a2 2 0 0 1-4 0"/></svg><span data-t="start"></span></button>
-    <button class="btn ghost" id="bHow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg><span data-t="how"></span></button>
+    <div class="startRow"><button class="btn yel" id="bStart"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0zM12 12v7a2 2 0 0 1-4 0"/></svg><span data-t="start"></span></button><button id="bHow" class="btn ghost" aria-label="遊び方"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></button></div>
   </div>
   <div class="ticker"><span data-t="ticker"></span></div>
 </main>
@@ -392,7 +396,8 @@ html.tm-adlift .rSide{gap:6px!important}
 </script>
 <script src="data.js?v=4"></script>
 <script src="snd.js?v=4"></script>
-<script type="module" src="game.js?v=5"></script>
+<script type="module" src="game.js?v=6"></script>
 <script src="support.js?v=7" data-ja="傘" data-en="an umbrella"></script>
+<script>(function(){var b=document.getElementById("bHow");if(!b)return;function f(){b.setAttribute("aria-label",/^en/.test(document.documentElement.lang)?"How to play":"遊び方")}f();new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})()</script>
 </body>
 </html>
