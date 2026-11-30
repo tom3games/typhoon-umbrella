@@ -910,7 +910,6 @@ $('#bHow').onclick = () => { Snd.sfx('tap'); S.view = 'how'; show('vHow') }
 $('#bHowBack').onclick = () => { Snd.sfx('tap'); S.view = 'title'; show('vTitle') }
 $('#bHowGo').onclick = () => { Snd.sfx('tap'); startGame() }
 $('#bAgain').onclick = () => { Snd.sfx('tap'); revealTimers.forEach(clearTimeout); startGame() }
-$('#bTitle').onclick = () => { Snd.sfx('tap'); revealTimers.forEach(clearTimeout); goTitle() }
 $('#bX').onclick = () => { Snd.sfx('tap'); openX() }
 $('#bPause').onclick = () => pauseGame(true)
 $('#bResume').onclick = () => pauseGame(false)
