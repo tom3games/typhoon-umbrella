@@ -335,6 +335,9 @@ const views = ['vTitle', 'vHow', 'vPlay', 'vPause', 'vResult']
 function show(v) {
   for (const id of views) $('#' + id).hidden = id !== v
   $('#bPause').hidden = v !== 'vPlay'
+  // プレイ中は言語ボタンを隠す（地球＋言語名で幅が広がり、上の「残り○m」にかぶっていた 2026-12-02）
+  $('#bLang').hidden = v === 'vPlay'
+  if (v === 'vPlay') langMenu(false)
 }
 function applyLang() {
   document.documentElement.lang = S.lang
