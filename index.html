@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2630'/%3E%3Cpath d='M8 30 Q32 2 56 30 Q50 25 44 30 Q38 25 32 30 Q26 25 20 30 Q14 25 8 30Z' fill='%23ffd23f'/%3E%3Cpath d='M32 30v20a5 5 0 0 1-10 0' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800;900&family=Gothic+A1:wght@500;800;900&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,6 +49,14 @@ main.view{position:fixed;inset:0;z-index:2;overflow:hidden}
 .row>.btn{flex:1}
 #corner{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:50;display:flex;gap:6px}
 #corner button{height:40px;min-width:42px;padding:0 10px;border-radius:12px;border:0;background:rgba(22,32,42,.72);box-shadow:inset 0 0 0 2px rgba(246,243,234,.3);font-weight:900;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
+#corner #bLang{white-space:nowrap}
+#corner #bLang::after{content:'';margin-left:5px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;opacity:.8}
+#langMenu{position:fixed;top:56px;right:8px;z-index:200;display:flex;flex-direction:column;min-width:132px;background:rgba(22,32,42,.97);border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(246,243,234,.3),0 8px 24px rgba(0,0,0,.5)}
+#langMenu[hidden]{display:none!important}
+#langMenu button{background:transparent;border:0;margin:0;border-radius:0;box-shadow:none;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;cursor:pointer;height:44px;padding:0 16px;text-align:left;font-weight:900;font-size:15px;line-height:1;color:var(--paper);font-family:'M PLUS Rounded 1c','Gothic A1','Hiragino Sans','Apple SD Gothic Neo',sans-serif}
+#langMenu button+button{border-top:1px solid rgba(246,243,234,.18)}
+#langMenu button[aria-checked="true"]{background:rgba(246,243,234,.16)}
+#langMenu button[aria-checked="true"]::before{content:'';display:inline-block;width:6px;height:6px;margin:0 10px 2px -6px;border-radius:50%;background:currentColor}
 #corner svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- タイトル */
@@ -59,6 +67,12 @@ main.view{position:fixed;inset:0;z-index:2;overflow:hidden}
 .logo{text-align:center;line-height:1;transform:rotate(-3deg)}
 .logo .l1{display:block;font-family:var(--disp);font-size:clamp(22px,min(7vw,5.5vh),40px);color:#fff;text-shadow:0 3px 0 #0b1218}
 .logo .l2{display:inline-flex;align-items:flex-end;gap:4px;font-family:var(--disp);font-size:clamp(64px,min(26vw,17vh),150px);color:var(--yel);text-shadow:0 6px 0 var(--yel-dk),0 0 30px rgba(255,210,63,.45);margin-top:2px}
+html:lang(ko){--disp:'Gothic A1','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+html:lang(ko) body{font-family:'M PLUS Rounded 1c','Gothic A1','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all}
+html[lang=ko] :is(.logo .l1,.logo .l2,.howCard h2,.msg,.ono,.stamp,.rank,.resultHead,.tier){font-weight:900}
+html[lang=ko] .msg{font-size:clamp(18px,min(5.6vw,8vh),44px)}
+html[lang=ko] .logo .l2{font-size:clamp(46px,min(18vw,12vh),110px)}
+html[lang=ko] .logo .l1{font-size:clamp(22px,min(7vw,5.5vh),40px)}
 html[lang=en] .logo .l2{font-size:clamp(40px,min(12vw,11vh),96px)}
 html[lang=en] .logo .l1{font-size:clamp(26px,min(8vw,6vh),48px)}
 .logo .sub{display:inline-block;margin-top:10px;font-weight:900;font-size:clamp(13px,3.8vw,17px);padding:6px 14px;border-radius:99px;background:rgba(22,32,42,.82);box-shadow:inset 0 0 0 2px var(--yel);transform:rotate(3deg);max-width:92vw}
@@ -239,10 +253,12 @@ html.tm-adlift .rSide{gap:6px!important}
 <body>
 <canvas id="gl"></canvas>
 
+<div id="langMenu" role="menu" hidden><button type="button" role="menuitemradio" data-l="ja">日本語</button><button type="button" role="menuitemradio" data-l="en">English</button><button type="button" role="menuitemradio" data-l="ko">한국어</button></div>
+
 <div id="corner">
   <button id="bPause" hidden aria-label="pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
   <button id="bMute" aria-label="mute"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg></button>
-  <button id="bLang" aria-label="language">EN</button>
+  <button id="bLang" type="button" aria-label="language" aria-haspopup="true" aria-expanded="false">EN</button>
 </div>
 
 <!-- タイトル -->
@@ -393,10 +409,10 @@ html.tm-adlift .rSide{gap:6px!important}
   },8000);
 })();
 </script>
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script src="snd.js?v=4"></script>
-<script type="module" src="game.js?v=7"></script>
-<script src="support.js?v=7" data-ja="傘" data-en="an umbrella"></script>
-<script>(function(){var b=document.getElementById("bHow");if(!b)return;function f(){b.setAttribute("aria-label",/^en/.test(document.documentElement.lang)?"How to play":"遊び方")}f();new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})()</script>
+<script type="module" src="game.js?v=8"></script>
+<script src="support.js?v=8" data-ja="傘" data-en="an umbrella" data-ko="우산"></script>
+<script>(function(){var b=document.getElementById("bHow");if(!b)return;function f(){var l=document.documentElement.lang;b.setAttribute("aria-label",/^en/.test(l)?"How to play":/^ko/.test(l)?"플레이 방법":"遊び方")}f();new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})()</script>
 </body>
 </html>
